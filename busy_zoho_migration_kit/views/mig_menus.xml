@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_mig_root" name="Migration Kit" sequence="60"
+              web_icon="busy_zoho_migration_kit,static/description/icon.png"
+              groups="account.group_account_manager"/>
+    <menuitem id="menu_mig_batches" name="Migrations" parent="menu_mig_root"
+              action="action_mig_batch" sequence="10"/>
+    <menuitem id="menu_mig_config" name="Configuration" parent="menu_mig_root" sequence="90"/>
+    <menuitem id="menu_mig_group_map" name="Group Mapping" parent="menu_mig_config"
+              action="action_mig_group_map" sequence="10"/>
+</odoo>

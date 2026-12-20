@@ -1,0 +1,27 @@
+Nilgiri Organics Pvt Ltd (Sample)
+Trial Balance As of 30/04/2026
+Account,Account Code,Net Debit,Net Credit
+Assets,,,
+Accounts Receivable,,36800.00,
+ICICI Bank Current,,185000.00,
+Petty Cash,,3500.00,
+Inventory Asset,,40000.00,
+Input CGST,,720.00,
+Input SGST,,720.00,
+Total for Assets,,,
+Liabilities,,,
+Accounts Payable,,,29440.00
+Output CGST,,,900.00
+Output SGST,,,900.00
+Total for Liabilities,,,
+Equities,,,
+Owner's Equity,,,235000.00
+Total for Equities,,,
+Income,,,
+Sales,,,10000.00
+Total for Income,,,
+Expense,,,
+Cost of Goods Sold,,8000.00,
+Office Supplies,,1500.00,
+Total for Expense,,,
+Total,,276240.00,276240.00
