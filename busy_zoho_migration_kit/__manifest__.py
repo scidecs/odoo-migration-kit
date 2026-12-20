@@ -21,7 +21,7 @@ or Zoho Books, then prove the numbers match.
 
 Still running Tally? Use the free "Odoo Tally Integration" connector by Scidecs instead.
 """,
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Accounting",
     "author": "Scidecs",
     "maintainer": "Scidecs",
@@ -31,8 +31,7 @@ Still running Tally? Use the free "Odoo Tally Integration" connector by Scidecs 
     "depends": ["account", "product", "mail"],
     "external_dependencies": {"python": ["openpyxl", "xlsxwriter"]},
     "data": [
-        "security/mig_security.xml",
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "data/mig_group_map_data.xml",
         "report/tieout_report.xml",
         "views/mig_group_map_views.xml",

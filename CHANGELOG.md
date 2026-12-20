@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (20 December 2026), Odoo 20.0 only
+
+- Fixed: the module failed to install on Odoo 20 ("KeyError: 'ir.rule'"). The 20.0 manifest now loads
+  `security/ir.access.csv`, Odoo 20's access format, instead of the Odoo 18/19 access list and record rule.
+
 ## 1.0.0 (20 December 2026)
 
 First release, for Odoo 18.0, 19.0 and 20.0 (Community and Enterprise).
