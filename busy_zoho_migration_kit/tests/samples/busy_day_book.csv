@@ -1,0 +1,23 @@
+Shree Ganesh Traders (Sample)
+Day Book from 01-04-2026 to 30-04-2026
+Date,Vch/Bill No,Type,Account,Debit,Credit,Narration
+05-04-2026,S/001,Sales,Patel Electricals,"59,000.00",,Bill 001
+,,,Sales GST 18%,,"50,000.00",
+,,,Output CGST,,"4,500.00",
+,,,Output SGST,,"4,500.00",
+08-04-2026,P/001,Purchase,Purchase GST 18%,"40,000.00",,KSS/778
+,,,Input CGST,"3,600.00",,
+,,,Input SGST,"3,600.00",,
+,,,Kaveri Steel Suppliers,,"47,200.00",
+10-04-2026,R/001,Receipt,HDFC Bank Current A/c,"1,00,000.00",,NEFT
+,,,Patel Electricals,,"1,00,000.00",
+12-04-2026,PY/001,Payment,Kaveri Steel Suppliers,"73,000.00",,Chq 100231
+,,,HDFC Bank Current A/c,,"73,000.00",
+25-04-2026,R/002,Receipt,HDFC Bank Current A/c,"1,200.00",,FD interest
+,,,Interest Received,,"1,200.00",
+30-04-2026,PY/002,Payment,Salary,"30,000.00",,April salary and rent
+,,,Rent,"15,000.00",,
+,,,Cash,,"5,000.00",
+,,,HDFC Bank Current A/c,,"40,000.00",
+30-04-2026,J/001,Journal,Freight Inward,"2,000.00",,Freight on P/001
+,,,Cash,,"2,000.00",

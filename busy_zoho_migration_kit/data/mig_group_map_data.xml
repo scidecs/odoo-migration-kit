@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Default group mapping. Editable after install: Migration Kit > Configuration > Group Mapping. -->
+        <record id="gm_any_capital_account" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Capital Account</field><field name="account_type">equity</field><field name="sequence">1</field>
+        </record>
+        <record id="gm_any_reserves_surplus" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Reserves &amp; Surplus</field><field name="account_type">equity</field><field name="sequence">2</field>
+        </record>
+        <record id="gm_any_loans_liability" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Loans (Liability)</field><field name="account_type">liability_non_current</field><field name="sequence">3</field>
+        </record>
+        <record id="gm_any_secured_loans" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Secured Loans</field><field name="account_type">liability_non_current</field><field name="sequence">4</field>
+        </record>
+        <record id="gm_any_unsecured_loans" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Unsecured Loans</field><field name="account_type">liability_non_current</field><field name="sequence">5</field>
+        </record>
+        <record id="gm_any_current_liabilities" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Current Liabilities</field><field name="account_type">liability_current</field><field name="sequence">6</field>
+        </record>
+        <record id="gm_any_sundry_creditors" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Sundry Creditors</field><field name="account_type">liability_payable</field><field name="sequence">7</field>
+        </record>
+        <record id="gm_any_duties_taxes" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Duties &amp; Taxes</field><field name="account_type">liability_current</field><field name="sequence">8</field>
+        </record>
+        <record id="gm_any_provisions" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Provisions</field><field name="account_type">liability_current</field><field name="sequence">9</field>
+        </record>
+        <record id="gm_any_bank_od_a_c" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Bank OD A/c</field><field name="account_type">liability_current</field><field name="sequence">10</field>
+        </record>
+        <record id="gm_any_fixed_assets" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Fixed Assets</field><field name="account_type">asset_fixed</field><field name="sequence">11</field>
+        </record>
+        <record id="gm_any_investments" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Investments</field><field name="account_type">asset_non_current</field><field name="sequence">12</field>
+        </record>
+        <record id="gm_any_current_assets" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Current Assets</field><field name="account_type">asset_current</field><field name="sequence">13</field>
+        </record>
+        <record id="gm_any_sundry_debtors" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Sundry Debtors</field><field name="account_type">asset_receivable</field><field name="sequence">14</field>
+        </record>
+        <record id="gm_any_bank_accounts" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Bank Accounts</field><field name="account_type">asset_cash</field><field name="sequence">15</field>
+        </record>
+        <record id="gm_any_cash_in_hand" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Cash-in-Hand</field><field name="account_type">asset_cash</field><field name="sequence">16</field>
+        </record>
+        <record id="gm_any_stock_in_hand" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Stock-in-Hand</field><field name="account_type">asset_current</field><field name="sequence">17</field>
+        </record>
+        <record id="gm_any_loans_advances_asset" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Loans &amp; Advances (Asset)</field><field name="account_type">asset_current</field><field name="sequence">18</field>
+        </record>
+        <record id="gm_any_deposits_asset" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Deposits (Asset)</field><field name="account_type">asset_non_current</field><field name="sequence">19</field>
+        </record>
+        <record id="gm_any_misc_expenses_asset" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Misc. Expenses (ASSET)</field><field name="account_type">asset_current</field><field name="sequence">20</field>
+        </record>
+        <record id="gm_any_suspense_a_c" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Suspense A/c</field><field name="account_type">asset_current</field><field name="sequence">21</field>
+        </record>
+        <record id="gm_any_branch_divisions" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Branch / Divisions</field><field name="account_type">asset_current</field><field name="sequence">22</field>
+        </record>
+        <record id="gm_any_sales_accounts" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Sales Accounts</field><field name="account_type">income</field><field name="sequence">23</field>
+        </record>
+        <record id="gm_any_direct_incomes" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Direct Incomes</field><field name="account_type">income</field><field name="sequence">24</field>
+        </record>
+        <record id="gm_any_indirect_incomes" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Indirect Incomes</field><field name="account_type">income_other</field><field name="sequence">25</field>
+        </record>
+        <record id="gm_any_purchase_accounts" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Purchase Accounts</field><field name="account_type">expense_direct_cost</field><field name="sequence">26</field>
+        </record>
+        <record id="gm_any_direct_expenses" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Direct Expenses</field><field name="account_type">expense_direct_cost</field><field name="sequence">27</field>
+        </record>
+        <record id="gm_any_indirect_expenses" model="mig.group.map">
+            <field name="source">any</field><field name="group_name">Indirect Expenses</field><field name="account_type">expense</field><field name="sequence">28</field>
+        </record>
+        <record id="gm_busy_bank_o_d_account" model="mig.group.map">
+            <field name="source">busy</field><field name="group_name">Bank O/D Account</field><field name="account_type">liability_current</field><field name="sequence">29</field>
+        </record>
+        <record id="gm_busy_provisions_expenses_payable" model="mig.group.map">
+            <field name="source">busy</field><field name="group_name">Provisions/Expenses Payable</field><field name="account_type">liability_current</field><field name="sequence">30</field>
+        </record>
+        <record id="gm_busy_securities_deposits_asset" model="mig.group.map">
+            <field name="source">busy</field><field name="group_name">Securities &amp; Deposits (Asset)</field><field name="account_type">asset_non_current</field><field name="sequence">31</field>
+        </record>
+        <record id="gm_busy_pre_operative_expenses" model="mig.group.map">
+            <field name="source">busy</field><field name="group_name">Pre-Operative Expenses</field><field name="account_type">asset_non_current</field><field name="sequence">32</field>
+        </record>
+        <record id="gm_busy_profit_loss" model="mig.group.map">
+            <field name="source">busy</field><field name="group_name">Profit &amp; Loss</field><field name="account_type">equity</field><field name="sequence">33</field>
+        </record>
+        <record id="gm_busy_suspense_account" model="mig.group.map">
+            <field name="source">busy</field><field name="group_name">Suspense Account</field><field name="account_type">asset_current</field><field name="sequence">34</field>
+        </record>
+        <record id="gm_busy_sale" model="mig.group.map">
+            <field name="source">busy</field><field name="group_name">Sale</field><field name="account_type">income</field><field name="sequence">35</field>
+        </record>
+        <record id="gm_busy_purchase" model="mig.group.map">
+            <field name="source">busy</field><field name="group_name">Purchase</field><field name="account_type">expense_direct_cost</field><field name="sequence">36</field>
+        </record>
+        <record id="gm_busy_expenses_direct_mfg" model="mig.group.map">
+            <field name="source">busy</field><field name="group_name">Expenses (Direct/Mfg.)</field><field name="account_type">expense_direct_cost</field><field name="sequence">37</field>
+        </record>
+        <record id="gm_busy_expenses_indirect_admn" model="mig.group.map">
+            <field name="source">busy</field><field name="group_name">Expenses (Indirect/Admn.)</field><field name="account_type">expense</field><field name="sequence">38</field>
+        </record>
+        <record id="gm_busy_income_direct_opr" model="mig.group.map">
+            <field name="source">busy</field><field name="group_name">Income (Direct/Opr.)</field><field name="account_type">income</field><field name="sequence">39</field>
+        </record>
+        <record id="gm_busy_income_indirect" model="mig.group.map">
+            <field name="source">busy</field><field name="group_name">Income (Indirect)</field><field name="account_type">income_other</field><field name="sequence">40</field>
+        </record>
+        <record id="gm_busy_revenue_accounts" model="mig.group.map">
+            <field name="source">busy</field><field name="group_name">Revenue Accounts</field><field name="account_type">income</field><field name="sequence">41</field>
+        </record>
+        <record id="gm_zoho_other_current_asset" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Other Current Asset</field><field name="account_type">asset_current</field><field name="sequence">42</field>
+        </record>
+        <record id="gm_zoho_cash" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Cash</field><field name="account_type">asset_cash</field><field name="sequence">43</field>
+        </record>
+        <record id="gm_zoho_bank" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Bank</field><field name="account_type">asset_cash</field><field name="sequence">44</field>
+        </record>
+        <record id="gm_zoho_accounts_receivable" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Accounts Receivable</field><field name="account_type">asset_receivable</field><field name="sequence">45</field>
+        </record>
+        <record id="gm_zoho_fixed_asset" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Fixed Asset</field><field name="account_type">asset_fixed</field><field name="sequence">46</field>
+        </record>
+        <record id="gm_zoho_stock" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Stock</field><field name="account_type">asset_current</field><field name="sequence">47</field>
+        </record>
+        <record id="gm_zoho_other_asset" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Other Asset</field><field name="account_type">asset_non_current</field><field name="sequence">48</field>
+        </record>
+        <record id="gm_zoho_non_current_asset" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Non Current Asset</field><field name="account_type">asset_non_current</field><field name="sequence">49</field>
+        </record>
+        <record id="gm_zoho_intangible_asset" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Intangible Asset</field><field name="account_type">asset_non_current</field><field name="sequence">50</field>
+        </record>
+        <record id="gm_zoho_deferred_tax_asset" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Deferred Tax Asset</field><field name="account_type">asset_non_current</field><field name="sequence">51</field>
+        </record>
+        <record id="gm_zoho_input_tax" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Input Tax</field><field name="account_type">asset_current</field><field name="sequence">52</field>
+        </record>
+        <record id="gm_zoho_payment_clearing" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Payment Clearing</field><field name="account_type">asset_current</field><field name="sequence">53</field>
+        </record>
+        <record id="gm_zoho_other_current_liability" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Other Current Liability</field><field name="account_type">liability_current</field><field name="sequence">54</field>
+        </record>
+        <record id="gm_zoho_credit_card" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Credit Card</field><field name="account_type">liability_credit_card</field><field name="sequence">55</field>
+        </record>
+        <record id="gm_zoho_accounts_payable" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Accounts Payable</field><field name="account_type">liability_payable</field><field name="sequence">56</field>
+        </record>
+        <record id="gm_zoho_long_term_liability" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Long Term Liability</field><field name="account_type">liability_non_current</field><field name="sequence">57</field>
+        </record>
+        <record id="gm_zoho_non_current_liability" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Non Current Liability</field><field name="account_type">liability_non_current</field><field name="sequence">58</field>
+        </record>
+        <record id="gm_zoho_other_liability" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Other Liability</field><field name="account_type">liability_non_current</field><field name="sequence">59</field>
+        </record>
+        <record id="gm_zoho_output_tax" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Output Tax</field><field name="account_type">liability_current</field><field name="sequence">60</field>
+        </record>
+        <record id="gm_zoho_deferred_tax_liability" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Deferred Tax Liability</field><field name="account_type">liability_non_current</field><field name="sequence">61</field>
+        </record>
+        <record id="gm_zoho_overseas_tax_payable" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Overseas Tax Payable</field><field name="account_type">liability_current</field><field name="sequence">62</field>
+        </record>
+        <record id="gm_zoho_equity" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Equity</field><field name="account_type">equity</field><field name="sequence">63</field>
+        </record>
+        <record id="gm_zoho_income" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Income</field><field name="account_type">income</field><field name="sequence">64</field>
+        </record>
+        <record id="gm_zoho_other_income" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Other Income</field><field name="account_type">income_other</field><field name="sequence">65</field>
+        </record>
+        <record id="gm_zoho_expense" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Expense</field><field name="account_type">expense</field><field name="sequence">66</field>
+        </record>
+        <record id="gm_zoho_cost_of_goods_sold" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Cost Of Goods Sold</field><field name="account_type">expense_direct_cost</field><field name="sequence">67</field>
+        </record>
+        <record id="gm_zoho_other_expense" model="mig.group.map">
+            <field name="source">zoho</field><field name="group_name">Other Expense</field><field name="account_type">expense</field><field name="sequence">68</field>
+        </record>
+    </data>
+</odoo>

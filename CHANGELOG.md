@@ -1,0 +1,20 @@
+# Changelog
+
+## 1.0.0 (20 December 2026)
+
+First release, for Odoo 18.0, 19.0 and 20.0 (Community and Enterprise).
+
+- Migration batches for **Busy** and **Zoho Books** export files (CSV, XLSX, XLS): chart of accounts, parties,
+  items, opening and closing trial balances, transactions.
+- Preview with an error and warning list before anything is written; header detection under report title rows;
+  Indian amounts, Dr/Cr, dates and GSTIN check digits; column mapping for unrecognised headers.
+- Group mapping seeded with Busy groups, Tally-style reserved groups and Zoho Books account types; per-ledger override.
+- Dry run inside a rolled-back savepoint.
+- All-or-nothing import: accounts, bank/cash journals, partners with GSTIN and state, products with unit, HSN and
+  category, godowns and opening stock (with Inventory), opening entry with a difference account, history as journal
+  entries in a *Migration* journal. GST ledgers linked to the Indian chart's tax accounts. A company without a
+  warehouse gets one for its opening stock.
+- Tie-out report (PDF and Excel) per source ledger, with totals, import summary and a sign-off block; sign-off
+  requires a note while differences remain.
+- Reset Import to undo a batch and run it again.
+- Free consultation, WhatsApp and email links on the batch form (Files and Sign-off tabs) and the empty batch list.

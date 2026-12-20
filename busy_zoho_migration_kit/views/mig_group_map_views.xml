@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mig_group_map_list" model="ir.ui.view">
+        <field name="name">mig.group.map.list</field>
+        <field name="model">mig.group.map</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="source"/>
+                <field name="group_name"/>
+                <field name="account_type"/>
+                <field name="note" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_mig_group_map_search" model="ir.ui.view">
+        <field name="name">mig.group.map.search</field>
+        <field name="model">mig.group.map</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="group_name"/>
+                <field name="account_type"/>
+                <filter name="busy" string="Busy" domain="[('source', 'in', ('busy', 'any'))]"/>
+                <filter name="zoho" string="Zoho Books" domain="[('source', 'in', ('zoho', 'any'))]"/>
+                <group>
+                    <filter name="by_source" string="Source" context="{'group_by': 'source'}"/>
+                    <filter name="by_type" string="Account Type" context="{'group_by': 'account_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_mig_group_map" model="ir.actions.act_window">
+        <field name="name">Group Mapping</field>
+        <field name="res_model">mig.group.map</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Map a source group to an Odoo account type</p>
+            <p>Busy groups and Zoho Books account types are matched by name, ignoring case and punctuation.</p>
+        </field>
+    </record>
+</odoo>

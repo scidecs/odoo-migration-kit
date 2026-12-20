@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mig_batch_list" model="ir.ui.view">
+        <field name="name">mig.batch.list</field>
+        <field name="model">mig.batch</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="source"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="cutover_date"/>
+                <field name="tieout_date"/>
+                <field name="ledger_count" string="Ledgers"/>
+                <field name="tieout_diff_count"/>
+                <field name="state" widget="badge" decoration-info="state in ('draft', 'parsed')"
+                       decoration-warning="state == 'checked'" decoration-success="state in ('imported', 'signed')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mig_batch_form" model="ir.ui.view">
+        <field name="name">mig.batch.form</field>
+        <field name="model">mig.batch</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_parse" type="object" string="Preview" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_parse" type="object" string="Re-run Preview"
+                            invisible="state not in ('parsed', 'checked')"/>
+                    <button name="action_dry_run" type="object" string="Dry Run" class="btn-primary"
+                            invisible="state != 'parsed'"/>
+                    <button name="action_dry_run" type="object" string="Dry Run Again"
+                            invisible="state != 'checked'"/>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"
+                            invisible="state != 'checked'"
+                            confirm="This posts the opening entry and history in Odoo. Continue?"/>
+                    <button name="action_tieout" type="object" string="Refresh Tie-out"
+                            invisible="state not in ('imported', 'signed')"/>
+                    <button name="action_print_tieout" type="object" string="Tie-out PDF"
+                            invisible="state not in ('imported', 'signed')"/>
+                    <button name="action_download_xlsx" type="object" string="Tie-out Excel"
+                            invisible="state not in ('imported', 'signed')"/>
+                    <button name="action_sign_off" type="object" string="Sign Off" class="btn-primary"
+                            invisible="state != 'imported'"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'signed'"/>
+                    <button name="action_reset_import" type="object" string="Reset Import"
+                            invisible="state != 'imported'"
+                            confirm="Delete every journal entry this batch posted, and the accounts, partners and products it created where they are not used elsewhere?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_moves" type="object" class="oe_stat_button" icon="fa-book"
+                                invisible="move_count == 0">
+                            <field name="move_count" widget="statinfo" string="Entries"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Busy FY 2025-26 move"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="source" readonly="state not in ('draft', 'parsed', 'checked')"/>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   readonly="state not in ('draft', 'parsed', 'checked')"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="cutover_date" readonly="state in ('imported', 'signed')"/>
+                            <field name="tieout_date" readonly="state == 'signed'"/>
+                            <field name="date_order" readonly="state in ('imported', 'signed')"/>
+                        </group>
+                        <group>
+                            <field name="create_bank_journals" readonly="state in ('imported', 'signed')"/>
+                            <field name="link_gst_accounts" readonly="state in ('imported', 'signed')"/>
+                            <field name="journal_id" readonly="state in ('imported', 'signed')"/>
+                            <field name="difference_account_id" readonly="state in ('imported', 'signed')"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-danger" role="alert" invisible="error_count == 0">
+                        <field name="error_count" class="oe_inline"/> error(s) must be fixed before the import.
+                        See the Issues tab.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="warning_count == 0 or error_count != 0">
+                        <field name="warning_count" class="oe_inline"/> warning(s): review them on the Issues tab.
+                    </div>
+                    <div class="alert alert-success" role="alert" invisible="state not in ('imported', 'signed') or tieout_diff_count != 0">
+                        Tie-out: all <field name="tieout_ok_count" class="oe_inline"/> ledgers match the source.
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="state not in ('imported', 'signed') or tieout_diff_count == 0">
+                        Tie-out: <field name="tieout_diff_count" class="oe_inline"/> ledger(s) differ from the source.
+                    </div>
+                    <notebook>
+                        <page string="Files" name="files">
+                            <group>
+                                <group>
+                                    <field name="accounts_file" filename="accounts_filename" readonly="state in ('imported', 'signed')"/>
+                                    <field name="accounts_filename" invisible="1"/>
+                                    <field name="parties_file" filename="parties_filename" readonly="state in ('imported', 'signed')"/>
+                                    <field name="parties_filename" invisible="1"/>
+                                    <field name="items_file" filename="items_filename" readonly="state in ('imported', 'signed')"/>
+                                    <field name="items_filename" invisible="1"/>
+                                </group>
+                                <group>
+                                    <field name="opening_tb_file" filename="opening_tb_filename" readonly="state in ('imported', 'signed')"/>
+                                    <field name="opening_tb_filename" invisible="1"/>
+                                    <field name="closing_tb_file" filename="closing_tb_filename" readonly="state in ('imported', 'signed')"/>
+                                    <field name="closing_tb_filename" invisible="1"/>
+                                    <field name="transactions_file" filename="transactions_filename" readonly="state in ('imported', 'signed')"/>
+                                    <field name="transactions_filename" invisible="1"/>
+                                </group>
+                            </group>
+                            <separator string="Where to find each export"/>
+                            <field name="file_help" nolabel="1"/>
+                            <p class="text-muted">CSV, XLSX and XLS are accepted. Title rows above the header are
+                                skipped. Amounts may use Indian grouping (1,23,456.00) and Dr/Cr suffixes.
+                                After the preview, any column the kit did not recognise can be mapped on the
+                                Column Mapping tab.</p>
+                            <div class="alert alert-light border mt-3 mb-0" role="status">
+                                <strong class="me-1">Messy exports or a deadline?</strong>
+                                <a href="https://www.scidecs.com/contact?source=odoo-app-busy-zoho-migration-kit" target="_blank" rel="noopener">Need help? Free consultation</a>
+                                <span class="text-muted mx-1">|</span>
+                                <a href="https://wa.me/918095195951?text=Hi%20Scidecs%2C%20I%20need%20help%20with%20the%20Busy%20%26%20Zoho%20Books%20to%20Odoo%20Migration%20Kit" target="_blank" rel="noopener">WhatsApp +91 80951 95951</a>
+                                <span class="text-muted mx-1">|</span>
+                                <a href="mailto:hello@scidecs.com?subject=Busy%20%26%20Zoho%20Books%20to%20Odoo%20Migration%20Kit%20-%20free%20consultation">hello@scidecs.com</a>
+                            </div>
+                        </page>
+                        <page string="Issues" name="issues" invisible="state == 'draft'">
+                            <field name="issue_ids" readonly="1">
+                                <list decoration-danger="severity == 'error'" decoration-warning="severity == 'warning'">
+                                    <field name="phase"/>
+                                    <field name="severity"/>
+                                    <field name="kind"/>
+                                    <field name="row"/>
+                                    <field name="message"/>
+                                </list>
+                            </field>
+                            <field name="import_summary" nolabel="1" invisible="not import_summary"/>
+                        </page>
+                        <page string="Ledgers" name="ledgers" invisible="state == 'draft'">
+                            <p class="text-muted">Change an Odoo account type here to override the group mapping for one
+                                ledger. Re-running the preview re-applies Group Mapping.</p>
+                            <field name="ledger_ids">
+                                <list editable="bottom" create="0" decoration-danger="not account_type"
+                                      decoration-warning="mapping_how == 'guess'">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="code" optional="hide" readonly="1"/>
+                                    <field name="name" readonly="1"/>
+                                    <field name="group_name" readonly="1"/>
+                                    <field name="kind" readonly="1"/>
+                                    <field name="account_type"/>
+                                    <field name="mapping_how" readonly="1" optional="show"/>
+                                    <field name="gstin" optional="hide" readonly="1"/>
+                                    <field name="state_name" optional="hide" readonly="1"/>
+                                    <field name="opening_balance" sum="Total" readonly="1"/>
+                                    <field name="txn_total" sum="Total" optional="show" readonly="1"/>
+                                    <field name="closing_balance" sum="Total" optional="show" readonly="1"/>
+                                    <field name="account_id" optional="hide"/>
+                                    <field name="partner_id" optional="hide"/>
+                                    <field name="action" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Items" name="items" invisible="item_count == 0">
+                            <field name="item_count" invisible="1"/>
+                            <field name="item_ids" readonly="1">
+                                <list>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="group_name"/>
+                                    <field name="uom_name"/>
+                                    <field name="hsn"/>
+                                    <field name="godown" optional="show"/>
+                                    <field name="opening_qty"/>
+                                    <field name="opening_value" sum="Total"/>
+                                    <field name="sale_price" optional="hide"/>
+                                    <field name="cost" optional="hide"/>
+                                    <field name="product_tmpl_id"/>
+                                    <field name="action" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Transactions" name="transactions" invisible="voucher_count == 0">
+                            <field name="voucher_count" invisible="1"/>
+                            <field name="voucher_line_ids" readonly="1">
+                                <list>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="row" optional="hide"/>
+                                    <field name="date"/>
+                                    <field name="voucher_type"/>
+                                    <field name="voucher_no"/>
+                                    <field name="ledger_name"/>
+                                    <field name="debit" sum="Total"/>
+                                    <field name="credit" sum="Total"/>
+                                    <field name="narration" optional="show"/>
+                                    <field name="move_id" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Column Mapping" name="columns" invisible="state == 'draft'">
+                            <p class="text-muted">Type the header exactly as it is in your file for any field the kit did
+                                not find, then re-run the preview.</p>
+                            <field name="column_map_ids">
+                                <list editable="bottom" create="0" delete="0"
+                                      decoration-danger="required and not header" decoration-muted="not header and not required">
+                                    <field name="kind" readonly="1"/>
+                                    <field name="field_name" readonly="1"/>
+                                    <field name="required" readonly="1"/>
+                                    <field name="header"/>
+                                    <field name="detected" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Tie-out" name="tieout" invisible="state not in ('imported', 'signed')">
+                            <field name="tieout_line_ids" readonly="1">
+                                <list decoration-danger="status in ('diff', 'missing')"
+                                      decoration-muted="status == 'no_source'">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="code" optional="hide"/>
+                                    <field name="name"/>
+                                    <field name="kind" optional="show"/>
+                                    <field name="target"/>
+                                    <field name="source_balance" sum="Total"/>
+                                    <field name="odoo_balance" sum="Total"/>
+                                    <field name="difference" sum="Total"/>
+                                    <field name="status" widget="badge" decoration-success="status == 'ok'"
+                                           decoration-danger="status in ('diff', 'missing')"/>
+                                    <field name="note" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Sign-off" name="signoff" invisible="state not in ('imported', 'signed')">
+                            <group>
+                                <group>
+                                    <field name="signoff_user_id"/>
+                                    <field name="signoff_date"/>
+                                    <field name="tieout_xlsx" filename="tieout_xlsx_name"/>
+                                    <field name="tieout_xlsx_name" invisible="1"/>
+                                </group>
+                                <group>
+                                    <field name="signoff_note" readonly="state == 'signed'"
+                                           placeholder="Explain any remaining difference, e.g. rounding in the source trial balance."/>
+                                </group>
+                            </group>
+                            <div class="alert alert-light border mt-3 mb-0" role="status">
+                                <strong class="me-1">Open invoices, GST or the rest of the go-live next?</strong>
+                                <a href="https://www.scidecs.com/contact?source=odoo-app-busy-zoho-migration-kit" target="_blank" rel="noopener">Need help? Free consultation</a>
+                                <span class="text-muted mx-1">|</span>
+                                <a href="https://wa.me/918095195951?text=Hi%20Scidecs%2C%20I%20need%20help%20with%20the%20Busy%20%26%20Zoho%20Books%20to%20Odoo%20Migration%20Kit" target="_blank" rel="noopener">WhatsApp +91 80951 95951</a>
+                                <span class="text-muted mx-1">|</span>
+                                <a href="mailto:hello@scidecs.com?subject=Busy%20%26%20Zoho%20Books%20to%20Odoo%20Migration%20Kit%20-%20free%20consultation">hello@scidecs.com</a>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mig_batch_search" model="ir.ui.view">
+        <field name="name">mig.batch.search</field>
+        <field name="model">mig.batch</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="open" string="Not signed off" domain="[('state', '!=', 'signed')]"/>
+                <group>
+                    <filter name="by_source" string="Source" context="{'group_by': 'source'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mig_batch" model="ir.actions.act_window">
+        <field name="name">Migrations</field>
+        <field name="res_model">mig.batch</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Start a migration from Busy or Zoho Books</p>
+            <p>Upload the export files, check the preview and the dry run, import, then sign off the
+                tie-out report.</p>
+            <p>Need help? <a href="https://www.scidecs.com/contact?source=odoo-app-busy-zoho-migration-kit" target="_blank" rel="noopener">Free consultation with Scidecs</a>
+                &#183; WhatsApp +91 80951 95951 &#183; hello@scidecs.com</p>
+        </field>
+    </record>
+</odoo>

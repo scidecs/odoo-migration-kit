@@ -1,0 +1,15 @@
+Nilgiri Organics Pvt Ltd (Sample)
+Account Transactions From 01/04/2026 To 30/04/2026
+Date,Account,Transaction Details,Transaction Type,Transaction#,Reference#,Debit,Credit
+03/04/2026,Accounts Receivable,Green Basket Retail,Invoice,INV-000001,,11800.00,
+03/04/2026,Sales,Green Basket Retail,Invoice,INV-000001,,,10000.00
+03/04/2026,Output CGST,Green Basket Retail,Invoice,INV-000001,,,900.00
+03/04/2026,Output SGST,Green Basket Retail,Invoice,INV-000001,,,900.00
+10/04/2026,ICICI Bank Current,Green Basket Retail,Customer Payment,PMT-1,,35000.00,
+10/04/2026,Accounts Receivable,Green Basket Retail,Customer Payment,PMT-1,,,35000.00
+12/04/2026,Cost of Goods Sold,Hill Farms Producer Co,Bill,BILL-01,,8000.00,
+12/04/2026,Input CGST,Hill Farms Producer Co,Bill,BILL-01,,720.00,
+12/04/2026,Input SGST,Hill Farms Producer Co,Bill,BILL-01,,720.00,
+12/04/2026,Accounts Payable,Hill Farms Producer Co,Bill,BILL-01,,,9440.00
+15/04/2026,Office Supplies,,Expense,EXP-1,,1500.00,
+15/04/2026,Petty Cash,,Expense,EXP-1,,,1500.00

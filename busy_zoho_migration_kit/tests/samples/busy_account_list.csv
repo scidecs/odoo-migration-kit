@@ -1,0 +1,22 @@
+Shree Ganesh Traders (Sample)
+Account List as on 01-04-2026
+
+Name,Group,Op. Bal.,Dr/Cr,GSTIN,Address,City,State,Mobile,Email
+Capital Account - Ramesh Gupta,Capital Account,"5,00,000.00",Cr,,,,,,
+HDFC Bank Current A/c,Bank Accounts,"3,20,000.00",Dr,,,,,,
+Cash,Cash-in-hand,"25,000.00",Dr,,,,,,
+Furniture & Fixtures,Fixed Assets,"80,000.00",Dr,,,,,,
+Patel Electricals,Sundry Debtors,"1,18,000.00",Dr,27AAPFP1234C1ZG,"Shop 4, Lamington Road",Mumbai,Maharashtra,9820012345,accounts@patel-electricals.example
+Sharma Hardware Stores,Sundry Debtors,"45,000.00",Dr,24ABCPS5678D1ZJ,Relief Road,Ahmedabad,,,
+Kaveri Steel Suppliers,Sundry Creditors,"73,000.00",Cr,33AADCK4321E1Z4,Guindy Industrial Estate,Chennai,Tamil Nadu,,
+Unsecured Loan - Sunita Gupta,Unsecured Loans,"15,000.00",Cr,,,,,,
+Sales GST 18%,Sale,0.00,,,,,,,
+Purchase GST 18%,Purchase,0.00,,,,,,,
+Output CGST,Duties & Taxes,0.00,,,,,,,
+Output SGST,Duties & Taxes,0.00,,,,,,,
+Input CGST,Duties & Taxes,0.00,,,,,,,
+Input SGST,Duties & Taxes,0.00,,,,,,,
+Salary,Expenses (Indirect/Admn.),0.00,,,,,,,
+Rent,Expenses (Indirect/Admn.),0.00,,,,,,,
+Freight Inward,Expenses (Direct/Mfg.),0.00,,,,,,,
+Interest Received,Income (Indirect),0.00,,,,,,,

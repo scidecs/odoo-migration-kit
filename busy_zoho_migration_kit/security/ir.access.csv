@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_mig_batch_manager,mig.batch manager,mig.batch,account.group_account_manager,crud,
+access_mig_ledger_manager,mig.ledger manager,mig.ledger,account.group_account_manager,crud,
+access_mig_item_manager,mig.item manager,mig.item,account.group_account_manager,crud,
+access_mig_voucher_line_manager,mig.voucher.line manager,mig.voucher.line,account.group_account_manager,crud,
+access_mig_issue_manager,mig.issue manager,mig.issue,account.group_account_manager,crud,
+access_mig_column_map_manager,mig.column.map manager,mig.column.map,account.group_account_manager,crud,
+access_mig_tieout_line_manager,mig.tieout.line manager,mig.tieout.line,account.group_account_manager,crud,
+access_mig_group_map_manager,mig.group.map manager,mig.group.map,account.group_account_manager,crud,
+access_mig_group_map_user,mig.group.map user,mig.group.map,base.group_user,r,
+rule_mig_batch_company,Migration batch: own companies,mig.batch,,crud,"[('company_id', 'in', company_ids)]"
