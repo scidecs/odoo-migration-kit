@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_tieout" model="ir.actions.report">
+        <field name="name">Migration Tie-out</field>
+        <field name="model">mig.batch</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">busy_zoho_migration_kit.report_tieout</field>
+        <field name="print_report_name">'Tie-out - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_mig_batch"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_tieout">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <t t-set="company" t-value="o.company_id"/>
+                    <div class="page">
+                        <h3>Migration tie-out: <span t-field="o.name"/></h3>
+                        <table class="table table-sm table-borderless mb-3" style="width: 100%;">
+                            <tr>
+                                <td><strong>Source</strong></td><td><span t-field="o.source"/></td>
+                                <td><strong>Company</strong></td><td><span t-field="o.company_id"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cut-over date</strong></td><td><span t-field="o.cutover_date"/></td>
+                                <td><strong>Tie-out date</strong></td><td><span t-field="o.tieout_date"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ledgers compared</strong></td><td><span t-out="len(o.tieout_line_ids)"/></td>
+                                <td><strong>Differences</strong></td>
+                                <td><span t-field="o.tieout_diff_count"/>
+                                    <t t-if="not o.tieout_diff_count"> (all ledgers match)</t></td>
+                            </tr>
+                        </table>
+                        <p class="small">Balances are shown debit positive, credit negative, in
+                            <span t-field="o.currency_id.name"/>. "Source closing" is the closing balance from the
+                            source's trial balance; "Odoo balance" is the posted balance in Odoo on the tie-out date.</p>
+                        <t t-set="show_code" t-value="any(o.tieout_line_ids.mapped('code'))"/>
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th t-if="show_code">Code</th>
+                                    <th>Source ledger(s)</th>
+                                    <th>Odoo account / partner</th>
+                                    <th class="text-end">Source closing</th>
+                                    <th class="text-end">Odoo balance</th>
+                                    <th class="text-end">Difference</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.tieout_line_ids" t-as="line">
+                                    <td t-if="show_code"><span t-field="line.code"/></td>
+                                    <td><span t-field="line.name"/>
+                                        <div t-if="line.note" class="small text-muted" t-field="line.note"/></td>
+                                    <td><span t-field="line.target"/></td>
+                                    <td class="text-end"><span t-if="line.status != 'no_source'" t-field="line.source_balance"/></td>
+                                    <td class="text-end"><span t-field="line.odoo_balance"/></td>
+                                    <td class="text-end"><span t-field="line.difference"/></td>
+                                    <td>
+                                        <strong t-if="line.status == 'ok'" style="color: #1B7F3B;">Matches</strong>
+                                        <strong t-elif="line.status in ('diff', 'missing')" style="color: #B00020;" t-field="line.status"/>
+                                        <span t-else="" t-field="line.status"/>
+                                    </td>
+                                </tr>
+                                <tr class="border-top">
+                                    <td t-if="show_code"/>
+                                    <td colspan="2"><strong>Total</strong></td>
+                                    <td class="text-end"><strong t-field="o.tieout_source_total"/></td>
+                                    <td class="text-end"><strong t-field="o.tieout_odoo_total"/></td>
+                                    <td/>
+                                    <td/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div t-if="o.import_summary" class="small mt-3" style="page-break-inside: avoid;">
+                            <strong>Import summary</strong>
+                            <pre style="white-space: pre-wrap; font-family: inherit;" t-out="o.import_summary"/>
+                        </div>
+                        <div class="mt-4" style="page-break-inside: avoid;">
+                            <h5>Sign-off</h5>
+                            <table class="table table-sm table-bordered" style="width: 100%;">
+                                <tr>
+                                    <td style="width: 25%;"><strong>Signed off by</strong></td>
+                                    <td><span t-field="o.signoff_user_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Date</strong></td>
+                                    <td><span t-field="o.signoff_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Note</strong></td>
+                                    <td><span t-field="o.signoff_note"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="height: 60px;"><strong>Accountant's signature</strong></td>
+                                    <td/>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

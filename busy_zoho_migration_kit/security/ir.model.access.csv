@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mig_batch_manager,mig_batch manager,model_mig_batch,account.group_account_manager,1,1,1,1
+access_mig_ledger_manager,mig_ledger manager,model_mig_ledger,account.group_account_manager,1,1,1,1
+access_mig_item_manager,mig_item manager,model_mig_item,account.group_account_manager,1,1,1,1
+access_mig_voucher_line_manager,mig_voucher_line manager,model_mig_voucher_line,account.group_account_manager,1,1,1,1
+access_mig_issue_manager,mig_issue manager,model_mig_issue,account.group_account_manager,1,1,1,1
+access_mig_column_map_manager,mig_column_map manager,model_mig_column_map,account.group_account_manager,1,1,1,1
+access_mig_tieout_line_manager,mig_tieout_line manager,model_mig_tieout_line,account.group_account_manager,1,1,1,1
+access_mig_group_map_manager,mig_group_map manager,model_mig_group_map,account.group_account_manager,1,1,1,1
+access_mig_group_map_user,mig_group_map user,model_mig_group_map,base.group_user,1,0,0,0
