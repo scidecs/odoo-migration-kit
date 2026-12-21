@@ -87,6 +87,21 @@ Community and Enterprise.
 - Column names for Busy and Zoho exports come from their documentation and common layouts, not from customer files;
   the column-mapping step covers other layouts.
 
+## Usage reporting and update alerts
+
+From 1.1.0 the app reports once a day to Scidecs, and after install, upgrade or a change of the
+alert contact, so it can show update and critical-fix alerts in *Migration Kit > Configuration > Updates & Alerts*.
+
+Sent: an install ID (a hash of the database UUID), the Odoo address (`web.base.url`), the Odoo
+company names and the main company's country, Odoo and app versions and edition, the number of
+companies and internal users, the number of migrations per source (Busy or Zoho Books) and per stage, and the alert contact name, email and phone
+only if someone entered them.
+
+Never sent: your export files, ledgers, parties, items, balances or any amount.
+
+Choose *Off* on that screen to stop it; nothing is then sent and no alerts are shown. A failed
+request never affects the app. The code is in `busy_zoho_migration_kit/models/scidecs_usage.py`.
+
 ## Help
 
 Free first consultation for migrations, set-up or custom work:
