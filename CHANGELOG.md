@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 (21 December 2026)
+
+- **Updates & Alerts** (Migration Kit > Configuration > Updates & Alerts): shows when a newer version or a critical bug fix is
+  waiting for this database. Register an email and phone / WhatsApp (optional) to be told about
+  critical fixes.
+- **Usage reporting:** to check for updates the app reports once a day to Scidecs: an install ID,
+  the Odoo address, the Odoo company names and country, Odoo and app versions, user counts,
+  the number of migrations per source (Busy or Zoho Books) and per stage, and the alert contact if entered. Never your export files, ledgers, parties, items, balances or any amount.
+  Turn it off on the same screen.
+
 ## 1.0.1 (20 December 2026), Odoo 20.0 only
 
 - Fixed: the module failed to install on Odoo 20 ("KeyError: 'ir.rule'"). The 20.0 manifest now loads
