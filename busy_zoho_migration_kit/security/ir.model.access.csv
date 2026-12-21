@@ -8,3 +8,4 @@ access_mig_column_map_manager,mig_column_map manager,model_mig_column_map,accoun
 access_mig_tieout_line_manager,mig_tieout_line manager,model_mig_tieout_line,account.group_account_manager,1,1,1,1
 access_mig_group_map_manager,mig_group_map manager,model_mig_group_map,account.group_account_manager,1,1,1,1
 access_mig_group_map_user,mig_group_map user,model_mig_group_map,base.group_user,1,0,0,0
+access_mig_usage_settings,mig.usage.settings,model_mig_usage_settings,base.group_system,1,1,1,1
