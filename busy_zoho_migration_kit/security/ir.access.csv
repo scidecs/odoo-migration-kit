@@ -9,3 +9,4 @@ access_mig_tieout_line_manager,mig.tieout.line manager,mig.tieout.line,account.g
 access_mig_group_map_manager,mig.group.map manager,mig.group.map,account.group_account_manager,crud,
 access_mig_group_map_user,mig.group.map user,mig.group.map,base.group_user,r,
 rule_mig_batch_company,Migration batch: own companies,mig.batch,,crud,"[('company_id', 'in', company_ids)]"
+access_mig_usage_settings,mig.usage.settings,mig.usage.settings,base.group_system,crud,
