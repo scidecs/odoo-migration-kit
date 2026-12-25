@@ -92,6 +92,9 @@ Community and Enterprise.
 From 1.1.0 the app reports once a day to Scidecs, and after install, upgrade or a change of the
 alert contact, so it can show update and critical-fix alerts in *Migration Kit > Configuration > Updates & Alerts*.
 From 1.1.1 each administrator also gets one to-do per new version, removed after the upgrade.
+From 1.1.2, after an install or upgrade from Apps, an administrator is asked once for an email or phone number
+for update alerts and set-up help. *Skip* sends no contact details and you are not asked again. The daily usage
+report is separate: see it, or turn it off, in Updates & Alerts.
 
 Sent: an install ID (a hash of the database UUID), the Odoo address (`web.base.url`), the Odoo
 company names and the main company's country, Odoo and app versions and edition, the number of
