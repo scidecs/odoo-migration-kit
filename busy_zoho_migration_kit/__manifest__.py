@@ -21,7 +21,7 @@ or Zoho Books, then prove the numbers match.
 
 Still running Tally? Use the free "Odoo Tally Integration" connector by Scidecs instead.
 """,
-    "version": "19.0.1.1.1",
+    "version": "19.0.1.1.2",
     "category": "Accounting",
     "author": "Scidecs",
     "maintainer": "Scidecs",
