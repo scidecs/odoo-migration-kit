@@ -87,7 +87,7 @@
                                 </tr>
                                 <tr>
                                     <td><strong>Date</strong></td>
-                                    <td><span t-field="o.signoff_date"/></td>
+                                    <td><span t-field="o.signoff_date" t-options="{'widget': 'date'}"/></td>
                                 </tr>
                                 <tr>
                                     <td><strong>Note</strong></td>

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.2 (December 2026)
+
+- Clearer batch screens: the list shows *Status*, and shows differences only once a tie-out has run; the ledger columns
+  read Opening, Movement and Closing; issues about a whole file no longer show row 0; alerts say "1 warning" or "2 errors".
+- The tie-out PDF shows the sign-off date without the time.
+- After an install or upgrade from Apps, an administrator can leave an email or phone number for update alerts and
+  set-up help. It is asked once and can be skipped; *Skip* sends no contact details.
+- New store page with current screens.
+
 ## 1.1.1 (24 December 2026)
 
 - **Update to-do:** when a newer version or a critical fix is out, each administrator gets one to-do per
