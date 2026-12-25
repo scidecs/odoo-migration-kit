@@ -11,8 +11,9 @@
                 <field name="cutover_date"/>
                 <field name="tieout_date"/>
                 <field name="ledger_count" string="Ledgers"/>
-                <field name="tieout_diff_count"/>
-                <field name="state" widget="badge" decoration-info="state in ('draft', 'parsed')"
+                <field name="tieout_done" column_invisible="1"/>
+                <field name="tieout_diff_count" string="Differences" width="110px" invisible="not tieout_done"/>
+                <field name="state" string="Status" widget="badge" decoration-info="state in ('draft', 'parsed')"
                        decoration-warning="state == 'checked'" decoration-success="state in ('imported', 'signed')"/>
             </list>
         </field>
@@ -78,11 +79,11 @@
                         </group>
                     </group>
                     <div class="alert alert-danger" role="alert" invisible="error_count == 0">
-                        <field name="error_count" class="oe_inline"/> error(s) must be fixed before the import.
+                        <field name="error_count" class="oe_inline"/> <span invisible="error_count != 1">error</span><span invisible="error_count == 1">errors</span> must be fixed before the import.
                         See the Issues tab.
                     </div>
                     <div class="alert alert-warning" role="alert" invisible="warning_count == 0 or error_count != 0">
-                        <field name="warning_count" class="oe_inline"/> warning(s): review them on the Issues tab.
+                        <field name="warning_count" class="oe_inline"/> <span invisible="warning_count != 1">warning</span><span invisible="warning_count == 1">warnings</span>. See the Issues tab.
                     </div>
                     <div class="alert alert-success" role="alert" invisible="state not in ('imported', 'signed') or tieout_diff_count != 0">
                         Tie-out: all <field name="tieout_ok_count" class="oe_inline"/> ledgers match the source.
@@ -130,8 +131,8 @@
                                 <list decoration-danger="severity == 'error'" decoration-warning="severity == 'warning'">
                                     <field name="phase"/>
                                     <field name="severity"/>
-                                    <field name="kind"/>
-                                    <field name="row"/>
+                                    <field name="kind" width="160px"/>
+                                    <field name="row" invisible="not row"/>
                                     <field name="message"/>
                                 </list>
                             </field>
@@ -149,12 +150,12 @@
                                     <field name="group_name" readonly="1"/>
                                     <field name="kind" readonly="1"/>
                                     <field name="account_type"/>
-                                    <field name="mapping_how" readonly="1" optional="show"/>
+                                    <field name="mapping_how" string="Mapping" readonly="1" optional="show"/>
                                     <field name="gstin" optional="hide" readonly="1"/>
                                     <field name="state_name" optional="hide" readonly="1"/>
-                                    <field name="opening_balance" sum="Total" readonly="1"/>
-                                    <field name="txn_total" sum="Total" optional="show" readonly="1"/>
-                                    <field name="closing_balance" sum="Total" optional="show" readonly="1"/>
+                                    <field name="opening_balance" string="Opening" sum="Total" readonly="1"/>
+                                    <field name="txn_total" string="Movement" sum="Total" optional="show" readonly="1"/>
+                                    <field name="closing_balance" string="Closing" sum="Total" optional="show" readonly="1"/>
                                     <field name="account_id" optional="hide"/>
                                     <field name="partner_id" optional="hide"/>
                                     <field name="action" optional="hide"/>
